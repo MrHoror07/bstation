@@ -1,141 +1,350 @@
-# 🚀 Welcome to Z.ai Code Scaffold
+# BStation - Platform Video Streaming
 
-A modern, production-ready web application scaffold powered by cutting-edge technologies, designed to accelerate your development with [Z.ai](https://chat.z.ai)'s AI-powered coding assistance.
+Platform video streaming profesional mirip Bstation/Bilibili dengan fitur lengkap termasuk Creator Studio, Admin Panel, dan sistem Premium.
 
-## ✨ Technology Stack
+## 🚀 Fitur Utama
 
-This scaffold provides a robust foundation built with:
+### 🎥 Video Streaming
+- Video player modern dengan HLS.js support
+- Multi-quality streaming (360p, 480p, 720p, 1080p)
+- Auto-play dan auto-next episode
+- Komentar, like, dan share
+- Dark/Light mode
 
-### 🎯 Core Framework
-- **⚡ Next.js 15** - The React framework for production with App Router
-- **📘 TypeScript 5** - Type-safe JavaScript for better developer experience
-- **🎨 Tailwind CSS 4** - Utility-first CSS framework for rapid UI development
+### 👤 Sistem Auth
+- Login dengan Email & Password
+- OAuth Google & GitHub
+- Role-based access (Free, Premium, Creator, Admin)
 
-### 🧩 UI Components & Styling
-- **🧩 shadcn/ui** - High-quality, accessible components built on Radix UI
-- **🎯 Lucide React** - Beautiful & consistent icon library
-- **🌈 Framer Motion** - Production-ready motion library for React
-- **🎨 Next Themes** - Perfect dark mode in 2 lines of code
+### 🎨 Creator Studio
+- Upload video (MP4, MKV, MOV)
+- Upload thumbnail
+- Metadata management (title, description, tags, category)
+- Dashboard statistik
+- Video management
 
-### 📋 Forms & Validation
-- **🎣 React Hook Form** - Performant forms with easy validation
-- **✅ Zod** - TypeScript-first schema validation
+### 🛡️ Admin Panel
+- User management (ban/unban)
+- Video approval system
+- Category management
+- Report handling
+- Platform analytics
 
-### 🔄 State Management & Data Fetching
-- **🐻 Zustand** - Simple, scalable state management
-- **🔄 TanStack Query** - Powerful data synchronization for React
-- **🌐 Axios** - Promise-based HTTP client
+### 💎 Premium System
+- Subscription-based model
+- Premium content access
+- Payment integration (Stripe/Midtrans)
+- Ad-free experience
 
-### 🗄️ Database & Backend
-- **🗄️ Prisma** - Next-generation Node.js and TypeScript ORM
-- **🔐 NextAuth.js** - Complete open-source authentication solution
+## 🛠️ Teknologi
 
-### 🎨 Advanced UI Features
-- **📊 TanStack Table** - Headless UI for building tables and datagrids
-- **🖱️ DND Kit** - Modern drag and drop toolkit for React
-- **📊 Recharts** - Redefined chart library built with React and D3
-- **🖼️ Sharp** - High performance image processing
+### Frontend
+- **Next.js 15** dengan App Router
+- **TypeScript 5**
+- **Tailwind CSS 4**
+- **Shadcn/UI** components
+- **Zustand** untuk state management
+- **HLS.js** untuk video streaming
 
-### 🌍 Internationalization & Utilities
-- **🌍 Next Intl** - Internationalization library for Next.js
-- **📅 Date-fns** - Modern JavaScript date utility library
-- **🪝 ReactUse** - Collection of essential React hooks for modern development
+### Backend
+- **Next.js API Routes**
+- **Prisma ORM** dengan SQLite
+- **NextAuth.js v5** untuk auth
+- **bcryptjs** untuk password hashing
 
-## 🎯 Why This Scaffold?
+### Database
+- **SQLite** untuk development
+- Mudah migrate ke PostgreSQL/MySQL
 
-- **🏎️ Fast Development** - Pre-configured tooling and best practices
-- **🎨 Beautiful UI** - Complete shadcn/ui component library with advanced interactions
-- **🔒 Type Safety** - Full TypeScript configuration with Zod validation
-- **📱 Responsive** - Mobile-first design principles with smooth animations
-- **🗄️ Database Ready** - Prisma ORM configured for rapid backend development
-- **🔐 Auth Included** - NextAuth.js for secure authentication flows
-- **📊 Data Visualization** - Charts, tables, and drag-and-drop functionality
-- **🌍 i18n Ready** - Multi-language support with Next Intl
-- **🚀 Production Ready** - Optimized build and deployment settings
-- **🤖 AI-Friendly** - Structured codebase perfect for AI assistance
+## 📋 Prerequisites
 
-## 🚀 Quick Start
+- Node.js 18+ 
+- npm atau yarn
+- Git
+
+## 🚀 Instalasi
+
+### 1. Clone Repository
+```bash
+git clone https://github.com/username/bstation.git
+cd bstation
+```
+
+### 2. Install Dependencies
+```bash
+npm install
+```
+
+### 3. Setup Environment Variables
+Copy file `.env.example` ke `.env`:
+```bash
+cp .env.example .env
+```
+
+Edit file `.env`:
+```env
+# Database
+DATABASE_URL="file:./dev.db"
+
+# NextAuth
+NEXTAUTH_URL="http://localhost:3000"
+NEXTAUTH_SECRET="your-secret-key-here"
+
+# OAuth Providers
+GOOGLE_CLIENT_ID="your-google-client-id"
+GOOGLE_CLIENT_SECRET="your-google-client-secret"
+GITHUB_ID="your-github-client-id"
+GITHUB_SECRET="your-github-client-secret"
+
+# Payment (Optional)
+STRIPE_PUBLIC_KEY="pk_test_your-stripe-public-key"
+STRIPE_SECRET_KEY="sk_test_your-stripe-secret-key"
+```
+
+### 4. Setup Database
+```bash
+# Push schema ke database
+npm run db:push
+
+# Generate Prisma client
+npm run db:generate
+```
+
+### 5. Jalankan Development Server
+```bash
+npm run dev
+```
+
+Buka [http://localhost:3000](http://localhost:3000) di browser.
+
+## 📁 Struktur Folder
+
+```
+bstation/
+├── src/
+│   ├── app/                    # Next.js App Router
+│   │   ├── api/               # API Routes
+│   │   │   ├── auth/         # NextAuth endpoints
+│   │   │   ├── videos/       # Video API
+│   │   │   ├── upload/       # Upload API
+│   │   │   └── subscription/ # Subscription API
+│   │   ├── admin/            # Admin Panel
+│   │   ├── studio/           # Creator Studio
+│   │   ├── video/[id]/       # Video Player
+│   │   └── auth/signin/      # Auth pages
+│   ├── components/           # React Components
+│   │   ├── ui/              # Shadcn/UI components
+│   │   ├── video-player.tsx # Custom video player
+│   │   └── providers.tsx    # Session provider
+│   └── lib/                 # Utility libraries
+│       ├── db.ts           # Prisma client
+│       └── auth.ts         # NextAuth config
+├── prisma/
+│   └── schema.prisma        # Database schema
+├── public/
+│   ├── videos/              # Video files
+│   └── uploads/             # Thumbnail files
+├── vercel.json             # Vercel config
+├── netlify.toml           # Netlify config
+└── README.md
+```
+
+## 🔧 Konfigurasi OAuth
+
+### Google OAuth
+1. Kunjungi [Google Cloud Console](https://console.cloud.google.com/)
+2. Buat project baru
+3. Enable Google+ API
+4. Buat OAuth 2.0 credentials
+5. Add authorized redirect URI: `http://localhost:3000/api/auth/callback/google`
+
+### GitHub OAuth
+1. Kunjungi [GitHub Developer Settings](https://github.com/settings/developers)
+2. Buat OAuth App baru
+3. Set Authorization callback URL: `http://localhost:3000/api/auth/callback/github`
+
+## 💳 Payment Setup (Optional)
+
+### Stripe Integration
+1. Buat account di [Stripe](https://stripe.com/)
+2. Dapatkan API keys dari dashboard
+3. Update environment variables:
+   ```env
+   STRIPE_PUBLIC_KEY="pk_test_..."
+   STRIPE_SECRET_KEY="sk_test_..."
+   ```
+
+### Midtrans Integration (Indonesia)
+1. Buat account di [Midtrans](https://midtrans.com/)
+2. Dapatkan server key dan client key
+3. Update environment variables
+
+## 🎬 Video Transcoding
+
+Untuk transcoding video ke HLS format:
+
+### Install FFmpeg
+```bash
+# Ubuntu/Debian
+sudo apt update
+sudo apt install ffmpeg
+
+# macOS
+brew install ffmpeg
+
+# Windows
+# Download dari https://ffmpeg.org/download.html
+```
+
+### Script Transcoding
+```bash
+#!/bin/bash
+# transcoding.sh
+
+INPUT_VIDEO=$1
+OUTPUT_DIR=$2
+VIDEO_ID=$3
+
+# Create different qualities
+ffmpeg -i $INPUT_VIDEO \
+  -vf scale=640:360 -c:a aac -ar 48000 -b:a 96k -c:v h264 -profile:v main -crf 20 -g 48 -hls_time 4 -hls_playlist_type vod -hls_segment_filename $OUTPUT_DIR/${VIDEO_ID}_360p_%03d.ts $OUTPUT_DIR/${VIDEO_ID}_360p.m3u8
+
+ffmpeg -i $INPUT_VIDEO \
+  -vf scale=854:480 -c:a aac -ar 48000 -b:a 128k -c:v h264 -profile:v main -crf 20 -g 48 -hls_time 4 -hls_playlist_type vod -hls_segment_filename $OUTPUT_DIR/${VIDEO_ID}_480p_%03d.ts $OUTPUT_DIR/${VIDEO_ID}_480p.m3u8
+
+ffmpeg -i $INPUT_VIDEO \
+  -vf scale=1280:720 -c:a aac -ar 48000 -b:a 128k -c:v h264 -profile:v main -crf 20 -g 48 -hls_time 4 -hls_playlist_type vod -hls_segment_filename $OUTPUT_DIR/${VIDEO_ID}_720p_%03d.ts $OUTPUT_DIR/${VIDEO_ID}_720p.m3u8
+
+ffmpeg -i $INPUT_VIDEO \
+  -vf scale=1920:1080 -c:a aac -ar 48000 -b:a 192k -c:v h264 -profile:v main -crf 20 -g 48 -hls_time 4 -hls_playlist_type vod -hls_segment_filename $OUTPUT_DIR/${VIDEO_ID}_1080p_%03d.ts $OUTPUT_DIR/${VIDEO_ID}_1080p.m3u8
+```
+
+## 🚀 Deployment
+
+### Vercel Deployment
+1. Push code ke GitHub
+2. Connect repository ke Vercel
+3. Setup environment variables di Vercel dashboard
+4. Deploy
 
 ```bash
-# Install dependencies
-npm install
+# Deploy manual
+vercel --prod
+```
 
-# Start development server
-npm run dev
+### Netlify Deployment
+1. Push code ke GitHub
+2. Connect repository ke Netlify
+3. Setup build command: `npm run build`
+4. Setup publish directory: `.next`
+5. Setup environment variables
 
-# Build for production
+### Manual Deployment
+```bash
+# Build
 npm run build
 
 # Start production server
 npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) to see your application running.
+## 📊 API Documentation
 
-## 🤖 Powered by Z.ai
+### Authentication
+- `POST /api/auth/signin` - Login user
+- `POST /api/auth/signup` - Register user
+- `GET /api/auth/session` - Get current session
 
-This scaffold is optimized for use with [Z.ai](https://chat.z.ai) - your AI assistant for:
+### Videos
+- `GET /api/videos` - Get all videos
+- `POST /api/videos` - Create new video
+- `GET /api/videos/[id]` - Get specific video
+- `PUT /api/videos/[id]` - Update video
+- `DELETE /api/videos/[id]` - Delete video
 
-- **💻 Code Generation** - Generate components, pages, and features instantly
-- **🎨 UI Development** - Create beautiful interfaces with AI assistance  
-- **🔧 Bug Fixing** - Identify and resolve issues with intelligent suggestions
-- **📝 Documentation** - Auto-generate comprehensive documentation
-- **🚀 Optimization** - Performance improvements and best practices
+### Upload
+- `POST /api/upload` - Upload video with transcoding
 
-Ready to build something amazing? Start chatting with Z.ai at [chat.z.ai](https://chat.z.ai) and experience the future of AI-powered development!
+### Categories
+- `GET /api/categories` - Get all categories
+- `POST /api/categories` - Create new category
 
-## 📁 Project Structure
+### Subscription
+- `POST /api/subscription` - Create subscription
+- `GET /api/subscription?userId=xxx` - Check subscription status
 
+## 🔒 Security Features
+
+- Password hashing dengan bcryptjs
+- CSRF protection dengan NextAuth
+- Input validation dan sanitization
+- File upload security
+- Rate limiting (dapat ditambahkan)
+- HTTPS enforcement di production
+
+## 🎨 Customization
+
+### Theming
+Edit `tailwind.config.js` untuk custom theme:
+```js
+module.exports = {
+  theme: {
+    extend: {
+      colors: {
+        primary: {
+          // Custom colors
+        }
+      }
+    }
+  }
+}
 ```
-src/
-├── app/                 # Next.js App Router pages
-├── components/          # Reusable React components
-│   └── ui/             # shadcn/ui components
-├── hooks/              # Custom React hooks
-└── lib/                # Utility functions and configurations
-```
 
-## 🎨 Available Features & Components
+### Components
+Semua components menggunakan Shadcn/UI, dapat dikustomisasi di:
+- `src/components/ui/` - Base components
+- `src/components/` - Custom components
 
-This scaffold includes a comprehensive set of modern web development tools:
+## 🐛 Troubleshooting
 
-### 🧩 UI Components (shadcn/ui)
-- **Layout**: Card, Separator, Aspect Ratio, Resizable Panels
-- **Forms**: Input, Textarea, Select, Checkbox, Radio Group, Switch
-- **Feedback**: Alert, Toast (Sonner), Progress, Skeleton
-- **Navigation**: Breadcrumb, Menubar, Navigation Menu, Pagination
-- **Overlay**: Dialog, Sheet, Popover, Tooltip, Hover Card
-- **Data Display**: Badge, Avatar, Calendar
+### Common Issues
 
-### 📊 Advanced Data Features
-- **Tables**: Powerful data tables with sorting, filtering, pagination (TanStack Table)
-- **Charts**: Beautiful visualizations with Recharts
-- **Forms**: Type-safe forms with React Hook Form + Zod validation
+1. **Database Connection Error**
+   ```bash
+   npm run db:push
+   ```
 
-### 🎨 Interactive Features
-- **Animations**: Smooth micro-interactions with Framer Motion
-- **Drag & Drop**: Modern drag-and-drop functionality with DND Kit
-- **Theme Switching**: Built-in dark/light mode support
+2. **NextAuth Session Issues**
+   - Check NEXTAUTH_URL dan NEXTAUTH_SECRET
+   - Pastikan callback URLs benar
 
-### 🔐 Backend Integration
-- **Authentication**: Ready-to-use auth flows with NextAuth.js
-- **Database**: Type-safe database operations with Prisma
-- **API Client**: HTTP requests with Axios + TanStack Query
-- **State Management**: Simple and scalable with Zustand
+3. **Video Upload Issues**
+   - Check folder permissions
+   - Verify max file size settings
 
-### 🌍 Production Features
-- **Internationalization**: Multi-language support with Next Intl
-- **Image Optimization**: Automatic image processing with Sharp
-- **Type Safety**: End-to-end TypeScript with Zod validation
-- **Essential Hooks**: 100+ useful React hooks with ReactUse for common patterns
+4. **FFmpeg Not Found**
+   - Install FFmpeg sesuai OS
+   - Update PATH environment variable
 
-## 🤝 Get Started with Z.ai
+## 🤝 Contributing
 
-1. **Clone this scaffold** to jumpstart your project
-2. **Visit [chat.z.ai](https://chat.z.ai)** to access your AI coding assistant
-3. **Start building** with intelligent code generation and assistance
-4. **Deploy with confidence** using the production-ready setup
+1. Fork repository
+2. Buat feature branch: `git checkout -b feature/amazing-feature`
+3. Commit changes: `git commit -m 'Add amazing feature'`
+4. Push ke branch: `git push origin feature/amazing-feature`
+5. Open Pull Request
+
+## 📄 License
+
+MIT License - lihat [LICENSE](LICENSE) file untuk details.
+
+## 🆘 Support
+
+Jika ada pertanyaan atau issues:
+- Open GitHub Issue
+- Email: support@bstation.com
+- Discord: [Join Community](https://discord.gg/bstation)
 
 ---
 
-Built with ❤️ for the developer community. Supercharged by [Z.ai](https://chat.z.ai) 🚀
+**BStation** - Platform Video Streaming Terbaik 🚀
